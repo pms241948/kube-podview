@@ -4,6 +4,8 @@
 
 A web service that **visualizes Kubernetes Pod status per namespace in real time** — designed for air-gapped / on-prem clusters (no external CDN or internet dependency).
 
+![Topology view — Ingress → Service → Node → Pod](docs/screenshots/en/topology.png)
+
 ## Features
 
 - **Per-namespace Pod status** — Running / Pending / CrashLoopBackOff and more, color-coded
@@ -22,6 +24,18 @@ A web service that **visualizes Kubernetes Pod status per namespace in real time
 - **Admin settings tab** — manage clusters (name·URL·token), local accounts & SSO user roles (admin/viewer), and AI-analysis endpoints from the web
 - **AI analysis (optional)** — register an in-house LLM endpoint to generate a failure-analysis report from a Pod's status/events/logs
 - **UI language (English / 한국어)** — English by default. Switch it in Settings (⚙) → General or on the sign-in page; saved in the browser. Also applies to server error messages and AI analysis reports
+
+## Screenshots
+
+| All namespaces — summary cards | Problem Pods across the cluster |
+|---|---|
+| ![Namespace summary cards with per-status chips and latest problem Pods](docs/screenshots/en/overview.png) | ![Problem-Pod filter with recency badges](docs/screenshots/en/problem-pods.png) |
+| **Topology — hover highlight** | **Pod detail — live logs** |
+| ![Hovering a Service highlights its Ingress, routes and Pods](docs/screenshots/en/topology-hover.png) | ![Pod detail panel following container logs](docs/screenshots/en/pod-logs.png) |
+| **Pod detail — events & conditions** | |
+| ![K8s events and conditions of a crash-looping Pod](docs/screenshots/en/pod-events.png) | |
+
+<sub>Captured on a local kind cluster running sample workloads.</sub>
 
 ## UI Overview
 

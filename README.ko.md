@@ -4,6 +4,8 @@
 
 Kubernetes 클러스터의 **네임스페이스별 Pod 상태를 실시간으로 시각화**하는 웹 서비스입니다. 폐쇄망/온프렘 환경(외부 CDN·인터넷 의존 없음)을 염두에 두고 설계했습니다.
 
+![토폴로지 뷰 — Ingress → Service → Node → Pod](docs/screenshots/ko/topology.png)
+
 ## 주요 기능
 
 - **네임스페이스별 Pod 상태 조회** — Running / Pending / CrashLoopBackOff 등 상태를 색상으로 표시
@@ -22,6 +24,18 @@ Kubernetes 클러스터의 **네임스페이스별 Pod 상태를 실시간으로
 - **관리자 설정 탭** — 클러스터 등록(이름·URL·토큰), 로컬 계정·SSO 사용자 역할(admin/viewer), AI 분석 엔드포인트를 웹에서 관리
 - **AI 분석 (선택)** — 자체 LLM 엔드포인트를 등록하면 Pod 상세에서 상태·이벤트·로그 기반 장애 분석 보고서를 생성
 - **화면 언어 (English / 한국어)** — 기본은 영어. 설정(⚙) → 일반 또는 로그인 화면에서 바꾸며 브라우저에 저장. 서버 오류 메시지와 AI 분석 보고서 언어에도 적용
+
+## 스크린샷
+
+| 전체 네임스페이스 — 요약 카드 | 클러스터 전체 문제 Pod |
+|---|---|
+| ![상태별 개수 칩과 최근 문제 Pod를 보여주는 네임스페이스 요약 카드](docs/screenshots/ko/overview.png) | ![발생 시점 배지가 붙은 문제 Pod 필터](docs/screenshots/ko/problem-pods.png) |
+| **토폴로지 — hover 강조** | **Pod 상세 — 실시간 로그** |
+| ![Service에 마우스를 올리면 연결된 Ingress·경로·Pod가 강조됨](docs/screenshots/ko/topology-hover.png) | ![컨테이너 로그를 실시간으로 따라가는 Pod 상세 패널](docs/screenshots/ko/pod-logs.png) |
+| **Pod 상세 — 이벤트·컨디션** | |
+| ![CrashLoop Pod의 K8s 이벤트와 컨디션](docs/screenshots/ko/pod-events.png) | |
+
+<sub>샘플 워크로드를 올린 로컬 kind 클러스터에서 캡처했습니다.</sub>
 
 ## 화면 구성
 
